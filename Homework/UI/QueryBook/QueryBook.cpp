@@ -245,7 +245,7 @@ void QUERYBOOK_handleButtonDown(Query* self, int x, int y, InsertBook* insert, S
                 while (!STRINGSKIPLIST_iteratorEnd(&it))
                 {
                     SearchResult data = STRINGSKIPLIST_iteratorGetResult(&it);
-                    if (kmpSearchWchar(data.key, str))
+                    if (kmpSearchWchar(data.key, str) >= 0)
                     {
                         SRVECTOR_pushBack(self->buf_, data);
                     }

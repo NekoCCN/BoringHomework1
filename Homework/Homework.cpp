@@ -84,7 +84,7 @@ int main()
 
     int count = 0;
     // 获取数据并设置给 MaterialList
-    //SearchResult* allDat 
+    // SearchResult* allDat 
     // a = STRINGSKIPLIST_getAll(list, &count);
 
     while (is_run())

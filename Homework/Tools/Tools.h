@@ -29,4 +29,7 @@ uint32_t hash_murmur3(const void* data, size_t length);
 // KMP算法
 int kmpSearchWchar(const wchar_t* text, const wchar_t* pattern);
 
+// 面向char的KMP判定算法
+bool kmpJudge(const char* text, const char* pattern);
+
 #endif // TOOLS_H

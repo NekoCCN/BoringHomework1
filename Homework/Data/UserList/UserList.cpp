@@ -519,10 +519,8 @@ list* LIST_deserializeFile(FILE* file)
         user_name_utf8 = (char*)malloc(user_name_utf8_len + 1);
         if (!user_name_utf8)
         {
-            if (user_name_utf8)
-            {
-                free(user_name_utf8);
-            }
+            free(user_name_utf8);
+
             if (book_name_utf8)
             {
                 free(book_name_utf8);
@@ -555,10 +553,9 @@ list* LIST_deserializeFile(FILE* file)
             {
                 free(book_name_utf8);
             }
-            if (user_name)
-            {
-                free(user_name);
-            }
+
+            free(user_name);
+
             if (book_name)
             {
                 free(book_name);
@@ -574,14 +571,10 @@ list* LIST_deserializeFile(FILE* file)
         book_name_utf8 = (char*)malloc(book_name_utf8_len + 1);
         if (!book_name_utf8)
         {
-            if (user_name_utf8)
-            {
-                free(user_name_utf8);
-            }
-            if (book_name_utf8)
-            {
-                free(book_name_utf8);
-            }
+            free(user_name_utf8);
+
+            free(book_name_utf8);
+
             if (user_name)
             {
                 free(user_name);
@@ -613,10 +606,9 @@ list* LIST_deserializeFile(FILE* file)
             {
                 free(user_name);
             }
-            if (book_name)
-            {
-                free(book_name);
-            }
+
+            free(book_name);
+
             LIST_Destruct(context);
             return NULL;
         }

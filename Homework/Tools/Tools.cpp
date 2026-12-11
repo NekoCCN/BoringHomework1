@@ -173,3 +173,26 @@ int kmpSearchWchar(const wchar_t* text, const wchar_t* pattern)
     free(next);
     return -1;
 }
+
+bool kmpJudge(const char* text, const char* pattern)
+{
+    int text_num = mbstowcs(NULL, text, 0);
+    int pattern_num = mbstowcs(NULL, pattern, 0);
+    if (text_num == -1 || pattern_num == -1)
+    {
+        return false;
+    }
+
+    wchar_t* text_buf = (wchar_t*)malloc(sizeof(wchar_t) * (text_num + 1));
+    wchar_t* pattern_buf = (wchar_t*)malloc(sizeof(wchar_t) * (pattern_num + 1));
+
+    mbstowcs(text_buf, text, text_num + 1);
+    mbstowcs(pattern_buf, pattern, pattern_num + 1);
+
+    int result = kmpSearchWchar(text_buf, pattern_buf) != -1;
+
+    free(text_buf);
+    free(pattern_buf);
+
+    return result;
+}

@@ -10,7 +10,6 @@
 #include <wchar.h>
 #include <locale.h>
 #include <time.h>
-#include "../BaseStruct/BaseStruct.h"
 
 #define FIBONACCI_NUMBERS_MAX_LEVEL 32
 #define FIBONACCI_NUMBERS 0.61803398875
